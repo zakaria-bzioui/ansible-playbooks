@@ -1,0 +1,7 @@
+---
+- name: Deploy Zabbix Agent 2 on monitored Linux hosts
+  hosts: monitored_linux
+  become: true
+  roles:
+    - role: zabbix_agent2
+      tags: [zabbix, monitoring]
