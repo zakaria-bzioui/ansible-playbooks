@@ -1,0 +1,23 @@
+# {{ ansible_managed }}
+PidFile=/run/zabbix/zabbix_agent2.pid
+LogType={{ zabbix_agent2_log_type }}
+LogFile={{ zabbix_agent2_log_file }}
+LogFileSize=10
+DebugLevel={{ zabbix_agent2_debug_level }}
+Server={{ zabbix_agent2_server }}
+ServerActive={{ zabbix_agent2_server_active }}
+Hostname={{ zabbix_agent2_hostname }}
+ListenPort={{ zabbix_agent2_listen_port }}
+Timeout={{ zabbix_agent2_timeout }}
+{% if zabbix_agent2_host_metadata %}
+HostMetadata={{ zabbix_agent2_host_metadata }}
+{% endif %}
+{% if zabbix_agent2_tls_psk_enabled | bool %}
+TLSConnect=psk
+TLSAccept=psk
+TLSPSKIdentity={{ zabbix_agent2_tls_psk_identity }}
+TLSPSKFile={{ zabbix_agent2_tls_psk_file }}
+{% endif %}
+ControlSocket=/run/zabbix/agent.sock
+Include=/etc/zabbix/zabbix_agent2.d/*.conf
+Include=/etc/zabbix/zabbix_agent2.d/plugins.d/*.conf
