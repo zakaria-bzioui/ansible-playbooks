@@ -1,0 +1,19 @@
+---
+# Zabbix server or proxy allowed to poll this agent (passive checks).
+zabbix_agent2_server: "127.0.0.1"
+# Zabbix server or proxy this agent reports to (active checks).
+zabbix_agent2_server_active: "{{ zabbix_agent2_server }}"
+# Host name registered in Zabbix. Defaults to the inventory name.
+zabbix_agent2_hostname: "{{ inventory_hostname }}"
+zabbix_agent2_listen_port: 10050
+zabbix_agent2_log_file: /var/log/zabbix/zabbix_agent2.log
+zabbix_agent2_log_type: file
+zabbix_agent2_debug_level: 3
+zabbix_agent2_timeout: 10
+# Optional metadata used by auto-registration actions (for example "linux web").
+zabbix_agent2_host_metadata: ""
+# PSK encryption. Store the key in Ansible Vault, never in plain text.
+zabbix_agent2_tls_psk_enabled: false
+zabbix_agent2_tls_psk_identity: ""
+zabbix_agent2_tls_psk_value: ""
+zabbix_agent2_tls_psk_file: /etc/zabbix/zabbix_agent2.psk
