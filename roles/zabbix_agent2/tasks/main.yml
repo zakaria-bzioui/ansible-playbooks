@@ -1,0 +1,39 @@
+---
+- name: Check supported OS family
+  ansible.builtin.assert:
+    that: ansible_facts['os_family'] == 'Debian'
+    fail_msg: "This role supports Debian and Ubuntu only."
+    quiet: true
+
+- name: Install Zabbix Agent 2
+  ansible.builtin.apt:
+    name: zabbix-agent2
+    state: present
+    update_cache: true
+    cache_valid_time: 3600
+
+- name: Deploy PSK file
+  ansible.builtin.copy:
+    content: "{{ zabbix_agent2_tls_psk_value }}\n"
+    dest: "{{ zabbix_agent2_tls_psk_file }}"
+    owner: zabbix
+    group: zabbix
+    mode: "0600"
+  when: zabbix_agent2_tls_psk_enabled | bool
+  no_log: true
+  notify: Restart zabbix-agent2
+
+- name: Deploy agent configuration
+  ansible.builtin.template:
+    src: zabbix_agent2.conf.j2
+    dest: /etc/zabbix/zabbix_agent2.conf
+    owner: root
+    group: zabbix
+    mode: "0640"
+  notify: Restart zabbix-agent2
+
+- name: Enable and start Zabbix Agent 2
+  ansible.builtin.service:
+    name: zabbix-agent2
+    state: started
+    enabled: true
